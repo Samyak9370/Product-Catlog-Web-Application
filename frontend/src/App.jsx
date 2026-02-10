@@ -7,12 +7,17 @@ import Contact from "./pages/Contact";
 import Product from "./pages/Product";
 import Header from "./componets/Header";
 import Footer from "./componets/Footer";
-
+import { SignedOut, SignedIn } from "@clerk/clerk-react";
+import Auth from "./pages/Auth";
 function App() {
   return (
+    <>
+    <SignedOut>
+      <Auth/>
+    </SignedOut>
+    <SignedIn>
     <div className="min-h-screen bg-neutral-800 text-neutral-100">
       <Header />
-
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<Contact />} />
@@ -33,6 +38,8 @@ theme="light"
 transition={Bounce}
 />
     </div>
+    </SignedIn>
+    </>
   );
 }
 
